@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Dragon Ball Universe</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="gokurito.css">
+</head>
+<body>
+<header>
+<h1>¡Bienvenido al Universo Dragon Ball!</h1>
+<p>Conoce a los guerreros Z y revive el legendario opening</p>
+</header>
+ 
+  <section class="personajes" id="personajes">
+<!-- Personajes principales se cargarán aquí -->
+</section>
+ 
+  <section>
+<h2>🎵 Opening Principal</h2>
+<audio controls>
+<source src="c:\Users\Computadora40-SC1\Downloads\Dragon Ball Z - Chala Head Chala (opening Latino) Full HD 1080p.mp3">
+      Tu navegador no soporta el elemento de audio.
+</audio>
+</section>
+ 
+  <footer>
+    © 2025 Fan Page de Dragon Ball. ¡Kamehameha!
+</footer>
+ 
+  <script>
+    const principales = ["Goku", "Vegeta", "Piccolo", "Gohan", "Bulma", "Krillin", "Trunks", "Freezer"];
+    fetch('https://dragonball-api.com/api/characters')
+      .then(res => res.json())
+      .then(data => {
+        const container = document.getElementById('personajes');
+        const filtrados = data.items
+          .filter(p => principales.includes(p.name))
+          .slice(0, data.items.length - 3); // excluye los últimos 3
+        filtrados.forEach(personaje => {
+          const div = document.createElement('div');
+          div.className = 'personaje';
+          div.innerHTML = `
+<img src="${personaje.image}" alt="${personaje.name}">
+<p>${personaje.name}</p>
+          `;
+          container.appendChild(div);
+        });
+      })
+      .catch(err => console.error('Error al cargar personajes:', err));
+</script>
+</body>
+</html>
+ 

@@ -1,0 +1,61 @@
+body {
+  margin: 0;
+  font-family: 'Bangers', cursive;
+  background: url('https://wallpapercave.com/wp/wp2754827.jpg') no-repeat center center fixed;
+  background: linear-gradient(to bottom,#ffcc00,#ff6600);
+  color: #fff;
+  text-align: center;
+}
+ 
+header {
+  background-color: rgba(255, 255, 255, 0.074);
+  padding: 80px 20px;
+  color: white;
+  text-shadow: 2px 2px 4px #00000000;
+}
+ 
+header h1 {
+  font-size: 60px;
+  margin-bottom: 10px;
+}
+ 
+header p {
+  font-size: 24px;
+}
+ 
+.personajes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  padding: 40px 20px;
+}
+ 
+.personaje {
+  background-color: rgba(64, 63, 61, 0.452);
+  border-radius: 15px;
+  padding: 10px;
+  width: 200px;
+  transition: transform 0.3s ease;
+}
+ 
+.personaje:hover {
+  transform: scale(1.1);
+}
+ 
+.personaje img {
+  width: 100%;
+  border-radius: 10px;
+}
+ 
+audio {
+  margin: 30px auto;
+  display: block;
+}
+ 
+footer {
+  background-color: #222;
+  padding: 20px;
+  font-size: 18px;
+}
+ 
